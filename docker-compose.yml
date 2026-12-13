@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: bank_loan_postgres
+    environment:
+      POSTGRES_DB: bank_loan_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 4714
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
